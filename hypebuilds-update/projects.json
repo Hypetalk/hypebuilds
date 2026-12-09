@@ -4,8 +4,8 @@
     "tagline": "Minecraft architecture",
     "description": "Architectural builds in Minecraft: street fronts, civic buildings, transit and interiors.",
     "about": [
-      "Hypebuilds is a portfolio of architectural builds made in Minecraft: street fronts, civic buildings, transit and interiors.",
-      "Replace this text with your own. It lives in projects.json under site, then about."
+      "Hypebuilds is a portfolio of architectural builds made in Minecraft. Designed for life in survival or creative mode.",
+  
     ]
   },
 
@@ -19,9 +19,9 @@
     { "file": "wood_quartz_building.png", "title": "Wood & Quartz Building", "type": "Modern / Commercial" },
     { "file": "cph_wood_home.png", "title": "Copenhagen Wood Home", "type": "Residential / Nordic", "span": "full" },
     { "file": "acacia_basalt_home.png", "title": "Acacia Basalt Home", "type": "Residential / Modern", "span": "half" },
-    { "file": "black_building.png", "title": "Black Building", "type": "Residential / Dark", "span": "half" },
+    { "file": "black_building.png", "title": "Waterfront Building", "type": "Residential / Dark", "span": "half" },
     { "file": "beachfront_pavilion.png", "title": "Beachfront Pavilion", "type": "Landscape / Public Space", "span": "full" },
-    { "file": "church.png", "title": "Church", "type": "Civic / Religious", "span": "inset" },
+    { "file": "church.png", "title": "Wooden Scandinavian Church", "type": "Civic / Religious", "span": "inset" },
     { "file": "courtyard_restaurant.jpeg", "title": "Courtyard Restaurant", "type": "Hospitality / Exterior", "featured": false },
     { "file": "bar_interior.png", "title": "Bar Interior", "type": "Interior / Hospitality", "featured": false },
     { "file": "office_interior.png", "title": "Office Interior", "type": "Interior / Commercial", "featured": false },
