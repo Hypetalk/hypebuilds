@@ -107,9 +107,6 @@ console.log(`Processed ${projects.length} photos in ${((Date.now() - started) / 
 
 // ---------- static assets ----------
 await fs.mkdir(path.join(DIST, 'fonts'), { recursive: true });
-const fontDir = path.join(ROOT, 'node_modules', '@fontsource-variable', 'archivo');
-await fs.copyFile(path.join(fontDir, 'files', 'archivo-latin-wdth-normal.woff2'), path.join(DIST, 'fonts', 'archivo.woff2'));
-await fs.copyFile(path.join(fontDir, 'LICENSE'), path.join(DIST, 'fonts', 'LICENSE-archivo.txt'));
 const jakartaDir = path.join(ROOT, 'node_modules', '@fontsource-variable', 'plus-jakarta-sans');
 await fs.copyFile(path.join(jakartaDir, 'files', 'plus-jakarta-sans-latin-wght-normal.woff2'), path.join(DIST, 'fonts', 'jakarta.woff2'));
 await fs.copyFile(path.join(jakartaDir, 'LICENSE'), path.join(DIST, 'fonts', 'LICENSE-jakarta.txt'));
@@ -159,7 +156,6 @@ function shell({ title, description, body, bodyClass = '', current = '', head = 
 <meta property="og:url" content="https://hypebuilds.org${urlPath}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1c19'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='22' text-anchor='middle' fill='%23fbfbf6'%3Eh%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 ${head}<link rel="stylesheet" href="/style.css?v=${ver}">
 <script>document.documentElement.classList.add('js')</script>

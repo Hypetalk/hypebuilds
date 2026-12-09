@@ -1,12 +1,4 @@
 @font-face {
-  font-family: "Archivo";
-  src: url(/fonts/archivo.woff2) format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Plus Jakarta Sans";
   src: url(/fonts/jakarta.woff2) format("woff2");
   font-weight: 200 800;
@@ -14,7 +6,7 @@
 }
 
 :root {
-  --display: "Plus Jakarta Sans", "Archivo", system-ui, sans-serif;
+  --display: "Plus Jakarta Sans", system-ui, sans-serif;
   --bg: #fbfbf6;
   --ink: #1c1c19;
   --mute: #85837a;
@@ -28,7 +20,7 @@
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 
 body {
-  font: 400 16px/1.5 "Archivo", system-ui, sans-serif;
+  font: 400 16px/1.5 var(--display);
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -46,10 +38,9 @@ img { display: block; max-width: 100%; }
   justify-content: space-between;
   align-items: center;
   padding: 16px var(--pad);
-  font-size: 13px;
-  font-weight: 500;
-  font-stretch: 75%;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: blur(10px);
@@ -59,7 +50,7 @@ img { display: block; max-width: 100%; }
 .nav nav { display: flex; gap: 28px; }
 .nav nav a { opacity: 0.55; transition: opacity 0.2s; }
 .nav nav a:hover, .nav nav a[aria-current] { opacity: 1; }
-.nav .brand { font-family: var(--display); font-weight: 650; font-stretch: 100%; letter-spacing: -0.01em; text-transform: none; font-size: 17px; }
+.nav .brand { font-family: var(--display); font-weight: 650; letter-spacing: -0.01em; text-transform: none; font-size: 17px; }
 
 /* over the hero photo the nav is see-through with light text */
 .js .on-hero .nav {
@@ -100,10 +91,9 @@ img { display: block; max-width: 100%; }
 }
 .hero-text p {
   margin-top: clamp(22px, 3.4vw, 54px);
-  font-size: 13px;
-  font-weight: 500;
-  font-stretch: 75%;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0.85;
 }
@@ -121,10 +111,9 @@ img { display: block; max-width: 100%; }
   display: flex;
   justify-content: space-between;
   padding: clamp(28px, 4vw, 52px) var(--pad) 0;
-  font-size: 13px;
-  font-weight: 500;
-  font-stretch: 75%;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .rowhead a { border-bottom: 1px solid currentColor; }
@@ -207,10 +196,9 @@ figcaption {
 }
 .count {
   margin-top: 14px;
-  font-size: 13px;
-  font-weight: 500;
-  font-stretch: 75%;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -230,10 +218,9 @@ figcaption {
 }
 .about .lab {
   grid-column: 1 / 5;
-  font-size: 13px;
-  font-weight: 500;
-  font-stretch: 75%;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -278,8 +265,7 @@ figcaption {
 .lb-ctl { display: flex; gap: 22px; }
 .lb-ctl button {
   font: inherit;
-  font-stretch: 75%;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink);
   background: none;
