@@ -1,0 +1,30 @@
+{
+  "site": {
+    "title": "Hypebuilds",
+    "tagline": "Minecraft architecture",
+    "description": "Architectural builds in Minecraft: street fronts, civic buildings, transit and interiors.",
+    "about": [
+      "Hypebuilds is a portfolio of architectural builds made in Minecraft: street fronts, civic buildings, transit and interiors.",
+      "Replace this text with your own. It lives in projects.json under site, then about."
+    ]
+  },
+
+  "hero": "wood_quartz_building.png",
+
+  "projects": [
+    { "file": "frankfurt_facade.png", "title": "Frankfurt Façade", "type": "Urban / Street", "span": "full" },
+    { "file": "frankfurt_tram.png", "title": "Frankfurt Tram", "type": "Transit", "span": "half" },
+    { "file": "cph_port_building.png", "title": "Copenhagen Port Building", "type": "Urban / Waterfront", "span": "half" },
+    { "file": "sydney_foundation.png", "title": "Sydney Foundation", "type": "Civic / Classical", "span": "inset" },
+    { "file": "wood_quartz_building.png", "title": "Wood & Quartz Building", "type": "Modern / Commercial" },
+    { "file": "cph_wood_home.png", "title": "Copenhagen Wood Home", "type": "Residential / Nordic", "span": "full" },
+    { "file": "acacia_basalt_home.png", "title": "Acacia Basalt Home", "type": "Residential / Modern", "span": "half" },
+    { "file": "black_building.png", "title": "Black Building", "type": "Residential / Dark", "span": "half" },
+    { "file": "beachfront_pavilion.png", "title": "Beachfront Pavilion", "type": "Landscape / Public Space", "span": "full" },
+    { "file": "church.png", "title": "Church", "type": "Civic / Religious", "span": "inset" },
+    { "file": "courtyard_restaurant.jpeg", "title": "Courtyard Restaurant", "type": "Hospitality / Exterior", "featured": false },
+    { "file": "bar_interior.png", "title": "Bar Interior", "type": "Interior / Hospitality", "featured": false },
+    { "file": "office_interior.png", "title": "Office Interior", "type": "Interior / Commercial", "featured": false },
+    { "file": "blue_bedroom.png", "title": "Blue Bedroom", "type": "Interior / Residential", "featured": false }
+  ]
+}
