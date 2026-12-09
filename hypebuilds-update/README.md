@@ -1,18 +1,10 @@
 # Hypebuilds
 
-Live at https://hypebuilds.org
-
-Every time you push to GitHub, the site rebuilds itself. Your original photos stay
-exactly as they are; the build makes small, fast copies for the web.
-
 ## Add a photo
 
-1. Copy the photo into `assets/images` (png, jpg or webp, any size).
+1. Copy the photo into `assets/images` (png, jpg or webp, any size). Make sure there is a proper title not 'image 123'
 2. Commit and push in GitHub Desktop.
 3. Wait about two minutes. It appears at the end of the home page and in the Index.
-
-New photos get a title made from the file name (`my_new_build.png` becomes "My New Build").
-To give it a real title, see below.
 
 ## Change a title, caption or order
 
