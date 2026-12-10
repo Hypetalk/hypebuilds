@@ -24,6 +24,22 @@
     { "file": "courtyard_restaurant.jpeg", "title": "Courtyard Restaurant", "type": "Hospitality / Exterior", "featured": false },
     { "file": "bar_interior.png", "title": "Bar Interior", "type": "Interior / Hospitality", "featured": false },
     { "file": "office_interior.png", "title": "Office Interior", "type": "Interior / Commercial", "featured": false },
-    { "file": "blue_bedroom.png", "title": "Blue Bedroom", "type": "Interior / Residential", "featured": false }
+    { "file": "blue_bedroom.png", "title": "Blue Bedroom", "type": "Interior / Residential", "featured": false },
+    { "file": "wynn_casino_1.png", "more": [
+      "wynn_casino_bar.png",
+      "wynn_casino_lobby.png",
+      "wynn_casino_porte_cochere.png",
+      "wynn_casino_restaurant_1.png",
+      "wynn_casino_restaurant_2.png",
+      "wynn_casino_shops.png",
+      "wynn_casino_shops_atrium.png"
+  ],
+  "title": "Wynn Casino",
+  "type": "Hospitality / Resort",
+  "featured": false
+},
+    { "file": "sydney_terrace_townhomes.png", "more": ["terrace_townhomes_bedrooom.png", "terrace_townhomes_kitchen.png", "terrace_townhomes_living_room.png", "terrace_townhomes_family_room.png"
+    , "townhomes_at_street_level.png"
+  ], "title": "Sydney Terrace Townhomes", "type": "Residential / Modern", "featured": false }
   ]
 }

@@ -58,7 +58,8 @@ const projects = [...listed, ...extras].map((p, i) => ({
   type: '',
   note: '',
   ...p,
-    extra: (p.more ?? []).filter((f) => {
+  // other photos of the same build, listed under "more" in projects.json
+  extra: (p.more ?? []).filter((f) => {
     if (present.has(f)) return true;
     console.warn(`! "${f}" (extra photo of "${p.title}") is not in assets/images, skipping it.`);
     return false;
