@@ -84,7 +84,7 @@ img { display: block; max-width: 100%; }
 }
 .hero h1 {
   font-family: var(--display);
-  font-size: clamp(52px, 13vw, 210px);
+  font-size: clamp(3.5rem, 15vw, 14rem);
   font-weight: 650;
   line-height: 0.9;
   letter-spacing: -0.05em;
@@ -356,3 +356,5 @@ html:not(.js) .slide-btn, html:not(.js) .slide-count { display: none; }
 
 .brand { transition: opacity .3s ease, visibility .3s ease; }
 .js .home:not(.past-hero) .brand { opacity: 0 !important; visibility: hidden !important; }
+
+@media (max-width: 640px) { .hero-meta { display: none; } }
