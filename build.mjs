@@ -44,7 +44,7 @@ const listed = (config.projects ?? []).filter((p) => {
   console.warn(`! "${p.file}" is in projects.json but not in assets/images, skipping it.`);
   return false;
 });
-const listedNames = new Set(listed.map((p) => p.file));
+const listedNames = new Set(listed.flatMap((p) => [p.file, ...(p.more ?? [])]));
 // photos that are not in projects.json yet: they appear in the Index, at the end.
 // Add a line for one in projects.json to give it a proper title or put it on the home page.
 const extras = files.filter((f) => !listedNames.has(f)).map((f) => {
@@ -58,6 +58,11 @@ const projects = [...listed, ...extras].map((p, i) => ({
   type: '',
   note: '',
   ...p,
+    extra: (p.more ?? []).filter((f) => {
+    if (present.has(f)) return true;
+    console.warn(`! "${f}" (extra photo of "${p.title}") is not in assets/images, skipping it.`);
+    return false;
+  }).map((file) => ({ file, slug: slugOf(file) })),
   slug: slugOf(p.file),
   n: pad2(i + 1),
 }));
@@ -100,10 +105,11 @@ async function processImage(p) {
 }
 
 const started = Date.now();
-for (let i = 0; i < projects.length; i += 3) {
-  await Promise.all(projects.slice(i, i + 3).map(processImage));
+const allPhotos = projects.flatMap((p) => [p, ...p.extra]);
+for (let i = 0; i < allPhotos.length; i += 3) {
+  await Promise.all(allPhotos.slice(i, i + 3).map(processImage));
 }
-console.log(`Processed ${projects.length} photos in ${((Date.now() - started) / 1000).toFixed(1)}s`);
+console.log(`Processed ${allPhotos.length} photos in ${((Date.now() - started) / 1000).toFixed(1)}s`);
 
 // ---------- static assets ----------
 await fs.mkdir(path.join(DIST, 'fonts'), { recursive: true });
@@ -127,11 +133,21 @@ const biggest = (p) => `/img/${p.slug}-${p.widths.at(-1)}.webp`;
 
 function figure(p, { sizes, cls = '', eager = false }) {
   const label = [p.title, p.type].filter(Boolean).join(', ');
+  const shots = [p, ...p.extra];
+  const grouped = shots.length > 1;
+  const tile = (s, i) => `
+      <a class="ph${grouped && i === 0 ? ' is-active' : ''}" href="${biggest(s)}" data-n="${p.n}" data-title="${esc(p.title)}" data-type="${esc(p.type)}" style="aspect-ratio:${s.w}/${s.h};background-color:${s.color};background-image:url(${s.lqip})">
+        <img src="${fallback(s)}" srcset="${srcset(s)}" sizes="${sizes}" width="${s.w}" height="${s.h}" alt="${esc(label)}${grouped ? `, photo ${i + 1} of ${shots.length}` : ''}" ${eager && i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+      </a>`;
+  const media = grouped
+    ? `<div class="slides">${shots.map(tile).join('')}
+        <button class="slide-btn prev" type="button" aria-label="Previous photo">&larr;</button>
+        <button class="slide-btn next" type="button" aria-label="Next photo">&rarr;</button>
+        <span class="slide-count" aria-hidden="true">1 / ${shots.length}</span>
+      </div>`
+    : tile(p, 0);
   return `
-    <figure class="work ${cls}">
-      <a class="ph" href="${biggest(p)}" data-n="${p.n}" data-title="${esc(p.title)}" data-type="${esc(p.type)}" style="aspect-ratio:${p.w}/${p.h};background-color:${p.color};background-image:url(${p.lqip})">
-        <img src="${fallback(p)}" srcset="${srcset(p)}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(label)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
-      </a>
+    <figure class="work ${cls}">${media}
       <figcaption>
         <span class="n">${p.n}</span><span class="t">${esc(p.title)}</span><span class="ty">${esc(p.type)}</span>${p.note ? `\n        <p class="note">${esc(p.note)}</p>` : ''}
       </figcaption>

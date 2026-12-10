@@ -308,3 +308,24 @@ figcaption {
   justify-content: center;
   text-align: center;
 }
+
+.slides { position: relative; }
+.slides .ph { display: none; }
+.slides .ph.is-active { display: block; }
+.slide-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%;
+  background: rgba(251,251,246,.85); color: #1c1c19; cursor: pointer;
+  opacity: 0; transition: opacity .2s;
+}
+.slide-btn.prev { left: .75rem; }
+.slide-btn.next { right: .75rem; }
+.slides:hover .slide-btn, .slide-btn:focus-visible { opacity: 1; }
+.slide-count {
+  position: absolute; right: .75rem; bottom: .75rem; z-index: 2;
+  padding: .2rem .55rem; border-radius: 999px;
+  background: rgba(28,28,25,.65); color: #fbfbf6;
+  font-size: .7rem; letter-spacing: .08em; pointer-events: none;
+}
+@media (hover: none) { .slide-btn { opacity: 1; } }
+html:not(.js) .slide-btn, html:not(.js) .slide-count { display: none; }

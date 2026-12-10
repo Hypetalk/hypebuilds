@@ -117,3 +117,19 @@
     else if (e.key === 'ArrowLeft') go(-1);
   });
 })();
+
+(function () {
+  document.querySelectorAll('.slides').forEach(function (box) {
+    var shots = box.querySelectorAll('.ph');
+    var count = box.querySelector('.slide-count');
+    var i = 0;
+    function show(n) {
+      shots[i].classList.remove('is-active');
+      i = (n + shots.length) % shots.length;
+      shots[i].classList.add('is-active');
+      count.textContent = (i + 1) + ' / ' + shots.length;
+    }
+    box.querySelector('.prev').addEventListener('click', function () { show(i - 1); });
+    box.querySelector('.next').addEventListener('click', function () { show(i + 1); });
+  });
+})();
