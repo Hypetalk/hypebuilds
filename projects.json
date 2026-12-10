@@ -38,7 +38,7 @@
   "type": "Hospitality / Resort",
   "featured": false
 },
-    { "file": "sydney_terrace_townhomes.png", "more": ["terrace_townhomes_bedrooom.png", "terrace_townhomes_kitchen.png", "terrace_townhomes_living_room.png", "terrace_townhomes_family_room.png", "townhomes_at_street_level.png"
+    { "file": "sydney_terrace_townhomes.png", "more": ["terrace_townhomes_bedroom.png", "terrace_townhomes_kitchen.png", "terrace_townhomes_living_room.png", "terrrace_townhomes_family_room.png", "townhomes_at_street_level.png"
   ], "title": "Sydney Terrace Townhomes", "type": "Residential / Modern", "featured": false }, 
     { "file": "brunswick_noodle_shop.png", "more": [
       "brunswick_noodle_shop_bar.png",
@@ -46,7 +46,8 @@
   ],
   "title": "Brunswick Noodle Shop",
   "type": "Hospitality / Restaurant",
-  "featured": false}
+  "featured": false
+}
 ]
   
 }
