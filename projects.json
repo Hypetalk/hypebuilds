@@ -8,7 +8,7 @@
     ]
   },
 
-  "hero": "wood_quartz_building.png",
+  "hero": "sydney_terrace_townhomes.png",
 
   "projects": [
     { "file": "frankfurt_facade.png", "title": "Frankfurt Façade", "type": "Urban / Street", "span": "full" },
