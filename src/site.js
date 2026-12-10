@@ -133,3 +133,14 @@
     box.querySelector('.next').addEventListener('click', function () { show(i + 1); });
   });
 })();
+
+(function () {
+  var hero = document.querySelector('.hero');
+  if (!hero || !('IntersectionObserver' in window)) {
+    document.body.classList.add('past-hero');
+    return;
+  }
+  new IntersectionObserver(function (entries) {
+    document.body.classList.toggle('past-hero', !entries[0].isIntersecting);
+  }, { rootMargin: '-64px 0px 0px 0px' }).observe(hero);
+})();

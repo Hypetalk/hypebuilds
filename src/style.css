@@ -339,6 +339,7 @@ html:not(.js) .slide-btn, html:not(.js) .slide-count { display: none; }
   font-size: 1.05rem;
   font-weight: 500;
   letter-spacing: 0.02em;
+  text-transform: none;
   color: #fff;
 }
 .hero-meta {
@@ -352,3 +353,6 @@ html:not(.js) .slide-btn, html:not(.js) .slide-count { display: none; }
 .hero-shade {
   background: linear-gradient(180deg, rgba(15,18,20,.12) 0%, rgba(15,18,20,.06) 40%, rgba(15,18,20,.64) 100%);
 }
+
+.brand { transition: opacity .3s ease, visibility .3s ease; }
+.js .home:not(.past-hero) .brand { opacity: 0 !important; visibility: hidden !important; }
