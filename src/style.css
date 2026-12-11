@@ -358,3 +358,7 @@ html:not(.js) .slide-btn, html:not(.js) .slide-count { display: none; }
 .js .home:not(.past-hero) .brand { opacity: 0 !important; visibility: hidden !important; }
 
 @media (max-width: 640px) { .hero-meta { display: none; } }
+
+.hero-link { position: absolute; inset: 4.5rem 0 0 0; z-index: 1; }
+.hero-text, .hero-meta { pointer-events: none; }
+.work { scroll-margin-top: 5rem; }

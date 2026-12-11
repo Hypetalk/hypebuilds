@@ -148,7 +148,7 @@ function figure(p, { sizes, cls = '', eager = false }) {
       </div>`
     : tile(p, 0);
   return `
-    <figure class="work ${cls}">${media}
+    <figure class="work ${cls}" id="${p.slug}">${media}
       <figcaption>
         <span class="n">${p.n}</span><span class="t">${esc(p.title)}</span><span class="ty">${esc(p.type)}</span>${p.note ? `\n        <p class="note">${esc(p.note)}</p>` : ''}
       </figcaption>
@@ -181,7 +181,7 @@ ${head}<link rel="stylesheet" href="/style.css?v=${ver}">
 <header class="nav">
   <a class="brand" href="/">${esc(site.title)}</a>
   <nav aria-label="Main">
-    ${link('/works/', 'Index')}
+    ${link('/works/', 'Projects')}
     ${link('/about/', 'About')}
   </nav>
 </header>
@@ -230,11 +230,12 @@ const home = `
     <p>${esc(site.tagline)}</p>
   </div>
   <p class="hero-meta">${hero.n} &mdash; ${esc(hero.title)}</p>
+  <a class="hero-link" href="/works/#${hero.slug}" aria-label="View ${esc(hero.title)} in Projects"></a>
 </section>
 
 <div class="rowhead">
   <span>Selected works</span>
-  <a href="/works/">Index (${projects.length})</a>
+  <a href="/works/">Projects (${projects.length})</a>
 </div>
 
 <main class="reel">${reel}
@@ -253,13 +254,13 @@ await writePage('index.html', shell({
 // ---------- index ----------
 const tiles = projects.map((p) => figure(p, { sizes: '(min-width: 1001px) 33vw, (min-width: 561px) 50vw, 100vw' })).join('');
 await writePage('works/index.html', shell({
-  title: `Index, ${site.title}`,
+  title: `Projects, ${site.title}`,
   description: `All ${projects.length} works. ${site.description}`,
   current: '/works/',
   path: '/works/',
   body: `
 <main class="page">
-  <h1>Index</h1>
+  <h1>Projects</h1>
   <p class="count">${projects.length} works</p>
   <div class="grid">${tiles}
   </div>
